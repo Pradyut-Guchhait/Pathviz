@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PathViz - Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="title">PathViz</h1>
+
+    <div class="controls">
+      <label>
+        Algorithm:
+        <select id="algorithmSelect">
+          <option value="bfs">BFS</option>
+          <option value="dfs">DFS</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="astar">A*</option>
+        </select>
+      </label>
+
+      <label>
+        Mode:
+        <select id="modeSelect">
+          <option value="wall">Draw Walls</option>
+          <option value="start">Set Start</option>
+          <option value="end">Set End</option>
+        </select>
+      </label>
+
+      <button id="btnRun">Run</button>
+      <button id="btnClearPath">Clear Path</button>
+      <button id="btnClearWalls">Clear Walls</button>
+    </div>
+
+    <div class="stats-row">
+      <span>Visited: <span id="statVisited">0</span></span>
+      <span>Path Length: <span id="statPathLength">0</span></span>
+      <span>Time: <span id="statTime">0</span> ms</span>
+    </div>
+
+    <div class="legend">
+      <div><span class="cell sample start"></span> Start</div>
+      <div><span class="cell sample end"></span> End</div>
+      <div><span class="cell sample wall"></span> Wall</div>
+      <div><span class="cell sample visited"></span> Visited</div>
+      <div><span class="cell sample path"></span> Path</div>
+    </div>
+
+    <p class="hint">
+      Tip: Select <strong>Mode</strong>, click/drag on the grid, then hit <strong>Run</strong>.
+    </p>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
